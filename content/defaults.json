@@ -25,7 +25,7 @@
       }
     ],
     "promises": [
-      "Clear prices on every product",
+      "Weza free for 30 days, no card",
       "Reply and quote in one business day",
       "Pay by mobile money, bank or card"
     ],
@@ -164,64 +164,64 @@
     "duration": "0:50"
   },
   "pricing": {
-    "title": "Clear prices for every product",
-    "intro": "Rokvia, Tailmetry and Bermvane are sold as one yearly licence per company that covers every user and every feature. Weza has monthly plans and a 30-day free trial. Custom software and websites are quoted within one business day.",
+    "title": "Request a quote for any product",
+    "intro": "Rokvia, Tailmetry and Bermvane are each sold as one yearly licence per company that covers every user and every feature. Weza has monthly plans and a 30-day free trial. Tell us which product you need and a little about your company, and we’ll send a quote within one business day.",
     "plans": [
       {
         "name": "Weza",
-        "quote": "From GHS 120\na month",
+        "quote": "Monthly plans\nfor every shop",
         "style": "amber",
-        "period": "Monthly plans · 10% off yearly",
-        "description": "Plans from one shop to many branches. Every new business gets everything free for 30 days, with no card needed.",
+        "period": "Free for 30 days, no card",
+        "description": "Plans from one shop to many branches, with a discount when you pay for a year. Every new business gets everything free for 30 days.",
         "features": [
           "30 days free, no card",
-          "Plans from GHS 120 to GHS 600 a month",
+          "Monthly or yearly billing",
           "Mobile money or card"
         ],
-        "cta_label": "See Weza's plans",
-        "cta_link": "https://getweza.com"
+        "cta_label": "Request a quote",
+        "cta_link": "#contact"
       },
       {
         "name": "Rokvia",
-        "quote": "GHS 1,000\na year",
+        "quote": "Yearly licence\nper company",
         "style": "blue",
-        "period": "One licence per company",
-        "description": "Every feature, every machine and every user for 12 months. Buy online, or ask for a licence and pay by invoice.",
+        "period": "Every user and every feature",
+        "description": "Every feature, every machine and every user for 12 months. Pay online or by invoice.",
         "features": [
           "Every machine, every user",
           "Card or mobile money online",
           "Invoice and bank transfer on request"
         ],
-        "cta_label": "Get a licence",
-        "cta_link": "https://getrokvia.com"
+        "cta_label": "Request a quote",
+        "cta_link": "#contact"
       },
       {
         "name": "Tailmetry",
-        "quote": "USD 1,000\na year",
+        "quote": "Yearly licence\nper company",
         "style": "blue",
-        "period": "One licence per company",
-        "description": "Every feature, facility, instrument and user for 12 months. Buy online, or ask for a licence and pay by invoice.",
+        "period": "Every user and every feature",
+        "description": "Every feature, facility, instrument and user for 12 months. Pay online or by invoice.",
         "features": [
           "Every facility, every user",
           "Card or mobile money online",
           "Invoice and bank transfer on request"
         ],
-        "cta_label": "Get a licence",
-        "cta_link": "https://tailmetry.com"
+        "cta_label": "Request a quote",
+        "cta_link": "#contact"
       },
       {
         "name": "Bermvane",
-        "quote": "USD 1,000\na year",
+        "quote": "Yearly licence\nper company",
         "style": "blue",
-        "period": "One licence per company",
-        "description": "All modules for one company, every site and every user, for 365 days from registration. Buy online, or ask for a licence.",
+        "period": "Every user and every feature",
+        "description": "All modules for one company, every site and every user, for 365 days from registration.",
         "features": [
           "All 12 modules, unlimited users",
           "Card, mobile money or bank",
           "Updates and support for 12 months"
         ],
-        "cta_label": "Get a licence",
-        "cta_link": "https://bermvane.netlify.app"
+        "cta_label": "Request a quote",
+        "cta_link": "#contact"
       }
     ],
     "payment_methods": "Bank transfer · Mobile money (MTN, Telecel, AirtelTigo) · Card via Paystack · Invoice billing for institutions"
@@ -230,7 +230,7 @@
     "items": [
       {
         "q": "How much does it cost?",
-        "a": "Rokvia is GHS 1,000 a year for one company, and Tailmetry and Bermvane are USD 1,000 a year each. Every licence covers all features and every user for 12 months. Weza has monthly plans from GHS 120, with 10% off when you pay for a year. Custom software is quoted within one business day once we know what you need."
+        "a": "Rokvia, Tailmetry and Bermvane are each one yearly licence per company that covers every user and every feature for 12 months. Weza has monthly plans, with a discount when you pay for a year. Tell us which product you need and a little about your company, and we’ll send a quote within one business day."
       },
       {
         "q": "Is there a free trial?",

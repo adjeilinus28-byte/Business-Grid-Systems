@@ -154,7 +154,7 @@ test('the badge, tick points and sectors strip are editable, and older content g
   assert.match(out, /<p class="chip"><span class="dot"><\/span>Made in Accra · 3 sectors served · 4 products live<\/p>/)
   assert.match(out, /<ul class="trust">\n\s*<li><svg[^>]*>.*?<\/svg>No card needed<\/li>\n\s*<\/ul>/)
   assert.match(out, /<!--cms:sectors-->\n\s*<p class="caps">Who we build for<\/p>\n\s*<ul><li>Mines<\/li><li>Banks<\/li><\/ul>/)
-  assert.doesNotMatch(out.split('<main')[1], /Built for SMEs|keep Business moving|Clear prices on every product/)
+  assert.doesNotMatch(out.split('<main')[1], /Built for SMEs|keep Business moving|Weza free for 30 days, no card/)
   // empty: no chip, no tick list
   Object.assign(c.hero, { badge: '', stats: [], promises: [] })
   out = renderHome(home, c, defaults)
