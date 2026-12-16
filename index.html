@@ -313,17 +313,19 @@ main:focus{outline:none}
 @media (max-width:959px){.steps{grid-template-columns:1fr;gap:28px;max-width:560px}.steps::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto}.step{grid-template-columns:48px 1fr;column-gap:18px}.step i{grid-row:span 2}}
 
 /* Pricing */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:24px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-items:stretch;gap:24px}
 .plan{display:flex;flex-direction:column;gap:14px;padding:32px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}
 .plan h3{font-size:26px}
 .plan-period{font-size:14px;color:var(--muted)}
 .plan-desc{color:var(--text-2);font-size:16px}
 .plan .ticks{margin:4px 0 10px}
+.plan .btn{margin-top:auto}
 .plan-featured{padding:40px 32px;border-color:transparent;background:var(--amber);color:var(--ink)}
 .plan-featured .caps,.plan-featured .plan-period,.plan-featured .plan-desc{color:var(--ink)}
 .plan-featured .ticks li::before{background:var(--ink)}
 .pay{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:40px;font-size:14px;color:var(--muted)}
-@media (max-width:959px){.plans{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
+@media (max-width:1199px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:639px){.plans{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
 
 /* Closing CTA */
 .cta-band{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;border-radius:var(--r-lg);background:var(--amber);color:var(--ink)}
@@ -538,14 +540,14 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
   <svg class="hero-grid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><g style="--d:0.50s;--p:1.20s"><polyline points="1152,480 1248,480 1248,432 1392,432" pathLength="1"/><circle class="hg-start" cx="1152" cy="480" r="5"/><rect class="hg-end" x="1385" y="425" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1152 480 L1248 480 L1248 432 L1392 432')"/></g><g style="--d:0.62s;--p:1.93s"><polyline points="1344,720 1344,816 1200,816 1200,768" pathLength="1"/><circle class="hg-start" cx="1344" cy="720" r="5"/><rect class="hg-end" x="1193" y="761" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1344 720 L1344 816 L1200 816 L1200 768')"/></g><g style="--d:0.74s;--p:2.66s"><polyline points="288,624 288,768 384,768 384,720" pathLength="1"/><circle class="hg-start" cx="288" cy="624" r="5"/><rect class="hg-end" x="377" y="713" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M288 624 L288 768 L384 768 L384 720')"/></g><g style="--d:0.86s;--p:3.39s"><polyline points="192,480 192,384 240,384 240,240" pathLength="1"/><circle class="hg-start" cx="192" cy="480" r="5"/><rect class="hg-end" x="233" y="233" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M192 480 L192 384 L240 384 L240 240')"/></g><g style="--d:0.98s;--p:4.12s"><polyline points="0,288 0,384 48,384 48,240" pathLength="1"/><circle class="hg-start" cx="0" cy="288" r="5"/><rect class="hg-end" x="41" y="233" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M0 288 L0 384 L48 384 L48 240')"/></g><g style="--d:1.10s;--p:4.85s"><polyline points="1296,624 1248,624 1248,672 1344,672" pathLength="1"/><circle class="hg-start" cx="1296" cy="624" r="5"/><rect class="hg-end" x="1337" y="665" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1296 624 L1248 624 L1248 672 L1344 672')"/></g><g style="--d:1.22s;--p:5.58s"><polyline points="1296,288 1296,432 1200,432 1200,384" pathLength="1"/><circle class="hg-start" cx="1296" cy="288" r="5"/><rect class="hg-end" x="1193" y="377" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1296 288 L1296 432 L1200 432 L1200 384')"/></g><g style="--d:1.34s;--p:1.31s"><polyline points="48,672 96,672 96,768 144,768" pathLength="1"/><circle class="hg-start" cx="48" cy="672" r="5"/><rect class="hg-end" x="137" y="761" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M48 672 L96 672 L96 768 L144 768')"/></g><g style="--d:1.46s;--p:2.04s"><polyline points="1392,528 1392,576 1344,576 1344,528" pathLength="1"/><circle class="hg-start" cx="1392" cy="528" r="5"/><rect class="hg-end" x="1337" y="521" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1392 528 L1392 576 L1344 576 L1344 528')"/></g><g style="--d:1.58s;--p:2.77s"><polyline points="1200,480 1200,384 1344,384 1344,432" pathLength="1"/><circle class="hg-start" cx="1200" cy="480" r="5"/><rect class="hg-end" x="1337" y="425" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1200 480 L1200 384 L1344 384 L1344 432')"/></g><g style="--d:1.70s;--p:3.50s"><polyline points="96,528 192,528 192,480 240,480" pathLength="1"/><circle class="hg-start" cx="96" cy="528" r="5"/><rect class="hg-end" x="233" y="473" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M96 528 L192 528 L192 480 L240 480')"/></g><g style="--d:1.82s;--p:4.23s"><polyline points="144,768 144,624 0,624 0,720" pathLength="1"/><circle class="hg-start" cx="144" cy="768" r="5"/><rect class="hg-end" x="-7" y="713" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M144 768 L144 624 L0 624 L0 720')"/></g></svg>
   <div class="wrap">
     <!--cms:hero-->
-    <p class="chip"><span class="dot"></span>Built for SMEs · 3 sectors served · 4 products live · 30 day free trial</p>
+    <p class="chip"><span class="dot"></span>Built for SMEs · 3 sectors served · 4 products live</p>
     <h1 class="hero-title"><span class="line">Run every layer</span> <span class="line amber">of your operation</span></h1>
     <p class="hero-sub">Purpose-built software for mine sites, hospitals, distributors and institutions — replacing spreadsheets and paper trails with live control over people, assets, inventory and compliance, in one platform.</p>
     <p class="hero-actions"><a href="#products" class="btn btn-primary">Explore solutions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#contact" class="btn btn-ghost">Book a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     <!--/cms:hero-->
     <!--cms:hero-promises-->
     <ul class="trust">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30-day free trial, no card</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Clear prices on every product</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Reply and quote in one business day</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pay by mobile money, bank or card</li>
     </ul>
@@ -692,7 +694,7 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
     </div>
     <ul class="stats" data-stagger>
       <li class="stat rv"><b>6 → 1</b><strong>Spreadsheets become one system</strong><span>Staff, payroll, stock, assets and approvals in one place.</span></li>
-      <li class="stat rv"><b>30</b><strong>Days free on your own records</strong><span>Every module open. No card. Walk away with your data.</span></li>
+      <li class="stat rv"><b>12</b><strong>Months on every yearly licence</strong><span>One licence per company. Every user and every feature included.</span></li>
       <li class="stat rv"><b>1</b><strong>Business day to a reply and a price</strong><span>An exact figure, not a sales sequence.</span></li>
       <li class="stat rv"><b>0</b><strong>Records shared between organisations</strong><span>Separation enforced inside the database itself.</span></li>
       <li class="stat rv"><b>24/7</b><strong>Alerts that reach a person</strong><span>Breached thresholds and stalled approvals email at once.</span></li>
@@ -731,7 +733,7 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
     <ol class="steps" data-stagger>
       <li class="step rv"><i>1</i><b>Tell us what you run</b><p>Sector, sites, team size and what lives on spreadsheets. A short message is enough.</p></li>
       <li class="step rv"><i>2</i><b>Demo on your data</b><p>We walk you through the closest platform using a sample of your own records.</p></li>
-      <li class="step rv"><i>3</i><b>Thirty days free</b><p>Your organisation set up with every module open. No card, no commitment.</p></li>
+      <li class="step rv"><i>3</i><b>Pick your plan</b><p>A yearly licence for Rokvia, Tailmetry or Bermvane, or a Weza plan after its 30 free days.</p></li>
       <li class="step rv"><i>4</i><b>Configure and train</b><p>Roles, departments, branding and records imported. We train your people.</p></li>
       <li class="step rv"><i>5</i><b>Run and grow</b><p>Updates roll out continuously. Support on email and WhatsApp from the builders.</p></li>
     </ol>
@@ -744,48 +746,57 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
     <!--cms:pricing-->
     <div class="sec-head sec-head-center rv">
       <p class="chip"><span class="dot"></span>Pricing</p>
-      <h2 id="pricing-title">Quoted, not guessed</h2>
-      <p class="lead">A two-person shop and a three-site mine need very different setups, so we price on what you actually need — team size, sites and modules. Tell us those three things and you'll have a figure within one business day. Every engagement starts with a 30-day free trial.</p>
+      <h2 id="pricing-title">Clear prices for every product</h2>
+      <p class="lead">Rokvia, Tailmetry and Bermvane are sold as one yearly licence per company that covers every user and every feature. Weza has monthly plans and a 30-day free trial. Custom software and websites are quoted within one business day.</p>
     </div>
     <div class="plans" data-stagger>
-      <article class="plan plan-featured rv">
-        <p class="caps">One-time licence</p>
-        <h3>Pay once, keep it</h3>
-        <p class="plan-period">Most popular · Per platform</p>
-        <p class="plan-desc">A single payment gives permanent access to the platform. No recurring billing, and future updates are included.</p>
+      <article class="plan rv">
+        <p class="caps">Weza</p>
+        <h3>From GHS 120 a month</h3>
+        <p class="plan-period">Monthly plans · 10% off yearly</p>
+        <p class="plan-desc">Plans from one shop to many branches. Every new business gets everything free for 30 days, with no card needed.</p>
         <ul class="ticks">
-          <li>30-day free trial first</li>
-          <li>No recurring billing</li>
-          <li>Future updates included</li>
-          <li>Priority support</li>
+          <li>30 days free, no card</li>
+          <li>Plans from GHS 120 to GHS 600 a month</li>
+          <li>Mobile money or card</li>
         </ul>
-        <a href="#contact" class="btn btn-dark btn-block">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-      <article class="plan plan-featured rv">
-        <p class="caps">Monthly subscription</p>
-        <h3>Per platform, per month</h3>
-        <p class="plan-period">Most popular · Scales with your team</p>
-        <p class="plan-desc">For platforms under continuous development. Full features, new capability as it ships, and dedicated support.</p>
-        <ul class="ticks">
-          <li>30-day free trial first</li>
-          <li>Cancel anytime</li>
-          <li>Continuous feature rollout</li>
-          <li>Dedicated support</li>
-        </ul>
-        <a href="#contact" class="btn btn-dark btn-block">Start free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://getweza.com" class="btn btn-primary btn-block">See Weza's plans <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="plan rv">
-        <p class="caps">Custom build</p>
-        <h3>Scoped per project</h3>
-        <p class="plan-period">Fixed milestones</p>
-        <p class="plan-desc">Bespoke software or a website, priced after discovery so you know the number before development starts.</p>
+        <p class="caps">Rokvia</p>
+        <h3>GHS 1,000 a year</h3>
+        <p class="plan-period">One licence per company</p>
+        <p class="plan-desc">Every feature, every machine and every user for 12 months. Buy online, or ask for a licence and pay by invoice.</p>
         <ul class="ticks">
-          <li>Requirements discovery</li>
-          <li>Priced before we build</li>
-          <li>Paid by milestone</li>
-          <li>Maintenance optional</li>
+          <li>Every machine, every user</li>
+          <li>Card or mobile money online</li>
+          <li>Invoice and bank transfer on request</li>
         </ul>
-        <a href="#custom" class="btn btn-primary btn-block">Send a brief <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://getrokvia.com" class="btn btn-primary btn-block">Get a licence <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="plan rv">
+        <p class="caps">Tailmetry</p>
+        <h3>USD 1,000 a year</h3>
+        <p class="plan-period">One licence per company</p>
+        <p class="plan-desc">Every feature, facility, instrument and user for 12 months. Buy online, or ask for a licence and pay by invoice.</p>
+        <ul class="ticks">
+          <li>Every facility, every user</li>
+          <li>Card or mobile money online</li>
+          <li>Invoice and bank transfer on request</li>
+        </ul>
+        <a href="https://tailmetry.com" class="btn btn-primary btn-block">Get a licence <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="plan rv">
+        <p class="caps">Bermvane</p>
+        <h3>USD 1,000 a year</h3>
+        <p class="plan-period">One licence per company</p>
+        <p class="plan-desc">All modules for one company, every site and every user, for 365 days from registration. Buy online, or ask for a licence.</p>
+        <ul class="ticks">
+          <li>All 12 modules, unlimited users</li>
+          <li>Card, mobile money or bank</li>
+          <li>Updates and support for 12 months</li>
+        </ul>
+        <a href="https://bermvane.netlify.app" class="btn btn-primary btn-block">Get a licence <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
     <p class="pay rv"><span>We accept</span><span class="chip chip-sm">Bank transfer</span><span class="chip chip-sm">Mobile money (MTN, Telecel, AirtelTigo)</span><span class="chip chip-sm">Card via Paystack</span><span class="chip chip-sm">Invoice billing for institutions</span></p>
@@ -822,9 +833,9 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
     <div class="cta-band rv">
       <div class="cta-copy">
         <p class="caps">Start this week</p>
-        <h2 id="cta-title">Try it on your own data. Free for 30 days.</h2>
-        <p>Every module open, your records imported, your people trained. If it doesn’t earn its place, you walk away with your data.</p>
-        <p class="cta-btns"><a href="#contact" class="btn btn-dark">Start the free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://wa.me/233504675794" class="btn btn-dark" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        <h2 id="cta-title">See it working on your own data.</h2>
+        <p>Book a demo and we’ll walk you through the product that fits, using a sample of your own records. Weza is free for 30 days, and the others are one yearly licence per company.</p>
+        <p class="cta-btns"><a href="#contact" class="btn btn-dark" data-brief="Book a demo">Book a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://wa.me/233504675794" class="btn btn-dark" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
       <div class="cta-mark" aria-hidden="true"><video id="cta-reveal" src="/assets/bgs-logo-reveal.mp4" poster="/assets/bgs-logo-reveal.jpg" muted playsinline preload="none"></video></div>
     </div>
@@ -844,13 +855,13 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
     <div class="qa-list">
 
       <div class="qa rv">
-        <h3 id="faq-q-1">Why aren't your prices listed?</h3>
-        <p>Because a published figure would be wrong for most people reading it. What you pay depends on team size, how many sites you run and which modules you need — a single-branch shop and a three-site mine are not the same product. Send us those details and we'll give you an exact figure within one business day, with no obligation attached to it.</p>
+        <h3 id="faq-q-1">How much does it cost?</h3>
+        <p>Rokvia is GHS 1,000 a year for one company, and Tailmetry and Bermvane are USD 1,000 a year each. Every licence covers all features and every user for 12 months. Weza has monthly plans from GHS 120, with 10% off when you pay for a year. Custom software is quoted within one business day once we know what you need.</p>
       </div>
 
       <div class="qa rv">
-        <h3 id="faq-q-2">How does the 30-day free trial work?</h3>
-        <p>Your organisation is set up as its own tenant with every feature open for 30 days. No card required. At the end you can take the one-time licence, move to a monthly plan, or stop — and if you stop, you can export your data on the way out.</p>
+        <h3 id="faq-q-2">Is there a free trial?</h3>
+        <p>Weza gives every new business 30 days free, with no card needed. Rokvia, Tailmetry and Bermvane are sold as yearly licences instead: buy one online, or ask us for one and pay by invoice. Book a demo first and we'll walk you through the product before you decide.</p>
       </div>
 
       <div class="qa rv">
@@ -950,7 +961,7 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
                 <select class="inp" id="f-type" name="inquiry-type">
                   <option value="">Select one…</option>
                   <option>Book a demo</option>
-                  <option>Start a 30-day trial</option>
+                  <option>Buy or request a licence</option>
                   <option>Get a price quote</option>
                   <option>Custom software build</option>
                   <option>Website development</option>

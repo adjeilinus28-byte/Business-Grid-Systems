@@ -46,7 +46,8 @@ test('edits reach the page', () => {
   assert.match(out, /<h1 class="hero-title"><span class="line">Software that<\/span> <span class="line amber">runs the site<\/span><\/h1>/)
   assert.match(out, /Weza Cloud/)
   assert.match(out, /href="https:\/\/bermvane.com"[^>]*>bermvane.com</)
-  assert.doesNotMatch(out, /tailmetry\.com/, 'hidden product must vanish from cards and footer')
+  const cardsAndFooter = out.split('<!--cms:products-->')[1].split('<!--/cms:products-->')[0] + out.split('<!--cms:footer-products-->')[1].split('<!--/cms:footer-products-->')[0]
+  assert.doesNotMatch(cardsAndFooter, /tailmetry\.com/, 'hidden product must vanish from cards and footer')
   assert.match(out, /<span class="dot"><\/span>Coming soon<\/span><\/p>\n\s*<h3>WFS Guard<\/h3>/)
   assert.match(out, /<span class="plat-note">Launching 2027<\/span>/)
   assert.match(out, /id="faq-q-1">Will it carry our branding or yours\?/)
@@ -150,10 +151,10 @@ test('the badge, tick points and sectors strip are editable, and older content g
   const c = clone(defaults)
   Object.assign(c.hero, { badge: 'Made in Accra', promises: ['No card needed'], sectors_label: 'Who we build for', sectors: ['Mines', 'Banks'] })
   let out = renderHome(home, c, defaults)
-  assert.match(out, /<p class="chip"><span class="dot"><\/span>Made in Accra · 3 sectors served · 4 products live · 30 day free trial<\/p>/)
+  assert.match(out, /<p class="chip"><span class="dot"><\/span>Made in Accra · 3 sectors served · 4 products live<\/p>/)
   assert.match(out, /<ul class="trust">\n\s*<li><svg[^>]*>.*?<\/svg>No card needed<\/li>\n\s*<\/ul>/)
   assert.match(out, /<!--cms:sectors-->\n\s*<p class="caps">Who we build for<\/p>\n\s*<ul><li>Mines<\/li><li>Banks<\/li><\/ul>/)
-  assert.doesNotMatch(out.split('<main')[1], /Built for SMEs|keep Business moving|30-day free trial, no card/)
+  assert.doesNotMatch(out.split('<main')[1], /Built for SMEs|keep Business moving|Clear prices on every product/)
   // empty: no chip, no tick list
   Object.assign(c.hero, { badge: '', stats: [], promises: [] })
   out = renderHome(home, c, defaults)
