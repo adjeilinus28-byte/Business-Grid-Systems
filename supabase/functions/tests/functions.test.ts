@@ -258,7 +258,7 @@ Deno.test('site-admin invites a new person with website-only ops access', async 
 Deno.test('site-admin never sends invite links to other websites', async () => {
   world.reset(); asAdmin()
   await admin(post({ email: 'x@example.com', role: 'editor', mode: 'invite' }, { authorization: 'Bearer user', origin: 'https://evil.example' }))
-  assertEquals(world.find('POST', `${SB}/auth/v1/invite`)[0].search.get('redirect_to'), 'https://workflowsolutionsltd.com/admin/')
+  assertEquals(world.find('POST', `${SB}/auth/v1/invite`)[0].search.get('redirect_to'), 'https://businessgridsystems.com/admin/')
 })
 
 Deno.test('site-admin can create a login with a one-time password', async () => {

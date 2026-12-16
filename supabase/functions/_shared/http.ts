@@ -2,6 +2,10 @@
 // JSON responses with the matching CORS headers.
 
 const ALLOWED_ORIGINS = [
+  // the site's address since the move to Business Grid Systems
+  /^https:\/\/businessgridsystems\.com$/,
+  /^https:\/\/www\.businessgridsystems\.com$/,
+  /^https:\/\/([a-z0-9-]+--)?businessgridsystems\.netlify\.app$/,
   /^https:\/\/workflowsolutionsltd\.com$/,
   /^https:\/\/www\.workflowsolutionsltd\.com$/,
   // the previous domain, while old links are still about
@@ -18,7 +22,7 @@ export function originAllowed(origin: string | null): boolean {
 
 export function corsHeaders(origin: string | null): Record<string, string> {
   return {
-    'Access-Control-Allow-Origin': originAllowed(origin) ? origin! : 'https://workflowsolutionsltd.com',
+    'Access-Control-Allow-Origin': originAllowed(origin) ? origin! : 'https://businessgridsystems.com',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Access-Control-Max-Age': '86400',
