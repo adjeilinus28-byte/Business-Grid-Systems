@@ -7,6 +7,15 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Previews and branch deploys show the words in content/defaults.json, so a
+# change to the page can be checked before it is published from the admin.
+# Production always builds the version last published from the admin.
+[context.deploy-preview.environment]
+  SITE_CONTENT = "defaults"
+
+[context.branch-deploy.environment]
+  SITE_CONTENT = "defaults"
+
 # The previous domain forwards to the new one, path and all, so old links and
 # search results land on workflowsolutionsltd.com. Listed first: Netlify uses
 # the first rule that matches.

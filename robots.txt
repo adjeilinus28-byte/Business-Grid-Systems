@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://workflowsolutionsltd.com/sitemap.xml
+Sitemap: https://businessgridsystems.com/sitemap.xml

@@ -1,23 +1,31 @@
 {
   "announcement": {
-    "enabled": false,
-    "text": "",
-    "link_label": "",
-    "link_url": ""
+    "enabled": true,
+    "text": "Weza, Rokvia, Tailmetry and Bermvane are live, each with its own website.",
+    "link_label": "See the products",
+    "link_url": "#products"
   },
   "hero": {
-    "badge": "Built in Kumasi",
-    "headline_line1": "Run every site",
-    "headline_line2": "from one system.",
-    "sub": "Operations software for mines, hospitals, distributors and institutions in Ghana. People, assets, stock, fleet and compliance in one secure platform, live on your own data before you pay a cedi.",
-    "primary_label": "Book a demo",
-    "primary_link": "#contact",
-    "secondary_label": "Explore the platforms",
-    "secondary_link": "#products",
+    "badge": "Built for SMEs",
+    "headline_line1": "Run every layer",
+    "headline_line2": "of your operation",
+    "sub": "Purpose-built software for mine sites, hospitals, distributors and institutions — replacing spreadsheets and paper trails with live control over people, assets, inventory and compliance, in one platform.",
+    "primary_label": "Explore solutions",
+    "primary_link": "#products",
+    "secondary_label": "Book a demo",
+    "secondary_link": "#contact",
     "stats": [
       {
-        "value": "5",
-        "label": "Platforms live in production"
+        "label": "Sectors served",
+        "value": "3"
+      },
+      {
+        "label": "Products live",
+        "value": "4"
+      },
+      {
+        "label": "Day free trial",
+        "value": "30"
       }
     ],
     "promises": [
@@ -25,7 +33,7 @@
       "Reply and quote in one business day",
       "Pay by mobile money, bank or card"
     ],
-    "sectors_label": "Built for the operations that keep Ghana moving",
+    "sectors_label": "Built for the operations to keep Business moving",
     "sectors": [
       "Gold mining",
       "Hospitals",
@@ -33,131 +41,122 @@
       "Retail & distribution",
       "Schools",
       "Public bodies"
-    ]
+    ],
+    "eyebrow": "Operations software · Built for AFRICA",
+    "highlight": "layer"
   },
   "products": {
-    "title": "Five platforms. One secure core.",
-    "note": "Run one, or run them together, on one secure core.",
+    "title": "Four products, live today",
+    "note": "Each one has its own website",
     "items": [
       {
         "show": true,
-        "icon": "grid",
         "status": "live",
-        "sector": "Mining & industrial",
-        "name": "WFS ERP",
         "short_name": "",
-        "description": "The operations backbone. Everything that used to live in six separate spreadsheets (staff, payroll, stock, assets, attendance, approvals) running as one system with role-based access throughout.",
-        "modules": [
-          "HR & payroll",
-          "Inventory",
-          "Asset register",
-          "Leave & attendance",
-          "Approvals",
-          "Finance"
-        ],
-        "url": "https://wfs-erp.netlify.app",
+        "image": "",
         "link_note": "",
         "cta_label": "Book a demo",
-        "cta_link": "#contact"
-      },
-      {
-        "show": true,
-        "icon": "mountain",
-        "status": "live",
-        "sector": "Mining",
-        "name": "WFS TSF Monitor",
-        "short_name": "TSF Monitor",
-        "description": "Tailings storage facility monitoring. Piezometer and beach readings, freeboard and storage capacity tracking, deposition planning, and an alert in someone's inbox the moment a threshold is breached.",
-        "modules": [
-          "Instrumentation",
-          "Freeboard",
-          "Storage capacity",
-          "Deposition planning",
-          "Alerts"
-        ],
-        "url": "https://wfs-tsfmonitor.netlify.app",
-        "link_note": "",
-        "cta_label": "Book a demo",
-        "cta_link": "#contact"
-      },
-      {
-        "show": true,
-        "icon": "truck",
-        "status": "live",
-        "sector": "Fleet & logistics",
-        "name": "WFS Fleet Manager",
-        "short_name": "Fleet Manager",
-        "description": "Vehicles, drivers, trips, fuel and maintenance schedules across every site. Built offline-tolerant, because haulage routes rarely have reliable coverage the whole way.",
-        "modules": [
-          "Vehicles",
-          "Drivers",
-          "Trip logs",
-          "Fuel",
-          "Maintenance"
-        ],
-        "url": "https://wfs-fleetmanager.netlify.app",
-        "link_note": "",
-        "cta_label": "Book a demo",
-        "cta_link": "#contact"
-      },
-      {
-        "show": true,
+        "cta_link": "#contact",
         "icon": "bag",
-        "status": "live",
-        "sector": "Retail & SME",
-        "name": "WFS Sales Manager",
-        "short_name": "Sales Manager",
-        "description": "Business management for shops and distributors, with real double-entry accounting underneath. Stock, sales, payments and fixed assets post straight to the ledger, so the balance sheet is the actual balance sheet.",
+        "logo": "/assets/product-weza.png",
+        "name": "Weza",
+        "sector": "Shops & distributors",
+        "url": "https://getweza.com",
+        "description": "Your whole shop in one place: sales, stock, deliveries, accounts and your own online store, connected and live on the phone at the counter or the laptop in the back. Formerly WFS Sales Manager.",
         "modules": [
           "Sales & stock",
-          "Double-entry ledger",
-          "Balance sheet",
-          "Fixed assets",
-          "Payments"
-        ],
-        "url": "https://wfs-salesmanager.netlify.app",
-        "link_note": "",
-        "cta_label": "Book a demo",
-        "cta_link": "#contact"
+          "Deliveries",
+          "Accounts",
+          "Online store",
+          "Branches",
+          "Reports"
+        ]
       },
       {
         "show": true,
-        "icon": "hospital",
         "status": "live",
-        "sector": "Healthcare",
-        "name": "MediStaff",
         "short_name": "",
-        "description": "Hospital staff management: rosters, shift allocation, leave and departmental scheduling, with email notifications wired into every approval step so requests don't stall on someone's desk.",
-        "modules": [
-          "Rosters",
-          "Shifts",
-          "Leave",
-          "Departments",
-          "Notifications"
-        ],
-        "url": "https://medistaff.manageflo.net",
+        "image": "",
         "link_note": "",
         "cta_label": "Book a demo",
-        "cta_link": "#contact"
+        "cta_link": "#contact",
+        "icon": "truck",
+        "logo": "/assets/product-rokvia.png",
+        "name": "Rokvia",
+        "sector": "Fleet & mining operations",
+        "url": "https://getrokvia.com",
+        "description": "One control room for haul trucks, loaders and light vehicles: trips and cycle times, fuel, breakdowns, maintenance and who is on which machine, even with no signal in the pit.",
+        "modules": [
+          "Trips & cycle times",
+          "Fuel control",
+          "Maintenance",
+          "Pre-start checks",
+          "Cost per tonne"
+        ]
       },
       {
         "show": true,
-        "icon": "star",
-        "status": "custom",
-        "sector": "Anything else",
-        "name": "Something built for you",
+        "status": "live",
         "short_name": "",
-        "description": "If none of the five fit how you actually work, we scope and build one that does. Same foundations, shaped to your operation rather than the other way round.",
+        "image": "",
+        "link_note": "",
+        "cta_label": "Book a demo",
+        "cta_link": "#contact",
+        "icon": "mountain",
+        "logo": "/assets/product-tailmetry.png",
+        "name": "Tailmetry",
+        "sector": "Tailings monitoring",
+        "url": "https://tailmetry.com",
+        "description": "Freeboard, pore pressure, prisms, seepage and rain for every tailings facility in one place. Each reading is checked against its own trigger levels, with a risk register built around GISTM.",
+        "modules": [
+          "Readings & triggers",
+          "Automated instruments",
+          "Risk register",
+          "Drone maps",
+          "Reports"
+        ]
+      },
+      {
+        "show": true,
+        "status": "live",
+        "short_name": "",
+        "image": "",
+        "link_note": "",
+        "cta_label": "Book a demo",
+        "cta_link": "#contact",
+        "icon": "grid",
+        "logo": "/assets/product-bermvane.png",
+        "name": "Bermvane",
+        "sector": "Mining & construction ERP",
+        "url": "https://bermvane.netlify.app",
+        "description": "Assets and maintenance, stores, procurement, HR and payroll, finance and HSE for mines, quarries and contractors, on one ledger your whole team can trust.",
+        "modules": [
+          "Assets & maintenance",
+          "Stores",
+          "Procurement",
+          "HR & payroll",
+          "Finance",
+          "HSE"
+        ]
+      },
+      {
+        "url": "",
+        "icon": "star",
+        "name": "Something built for you",
+        "show": true,
+        "sector": "Anything else",
+        "status": "custom",
         "modules": [
           "Discovery",
           "Custom UI",
           "Integrations",
           "Maintenance"
         ],
-        "url": "",
-        "link_note": "Quoted per project",
+        "cta_link": "#custom",
         "cta_label": "See how",
-        "cta_link": "#custom"
+        "link_note": "Quoted per project",
+        "short_name": "",
+        "description": "If none of the four fit how you actually work, we scope and build one that does. Same foundations, shaped to your operation rather than the other way round."
       }
     ]
   },
@@ -169,15 +168,15 @@
     "duration": "0:50"
   },
   "pricing": {
-    "title": "Quoted, not guessed.",
-    "intro": "A two-person shop and a three-site mine need very different setups, so we price on what you actually need: team size, sites and modules. Tell us those three things and you'll have a figure within one business day. Every engagement starts with a 30-day free trial.",
+    "title": "Quoted, not guessed",
+    "intro": "A two-person shop and a three-site mine need very different setups, so we price on what you actually need — team size, sites and modules. Tell us those three things and you'll have a figure within one business day. Every engagement starts with a 30-day free trial.",
     "plans": [
       {
-        "style": "amber",
         "name": "One-time licence",
         "quote": "Pay once,\nkeep it",
+        "style": "featured",
         "period": "Per platform",
-        "description": "A single payment gives permanent access to the platform. No recurring billing, and future updates are included.",
+        "cta_link": "#contact",
         "features": [
           "30-day free trial first",
           "No recurring billing",
@@ -185,14 +184,14 @@
           "Priority support"
         ],
         "cta_label": "Get a quote",
-        "cta_link": "#contact"
+        "description": "A single payment gives permanent access to the platform. No recurring billing, and future updates are included."
       },
       {
-        "style": "featured",
         "name": "Monthly subscription",
         "quote": "Per platform,\nper month",
+        "style": "featured",
         "period": "Scales with your team",
-        "description": "For platforms under continuous development. Full features, new capability as it ships, and dedicated support.",
+        "cta_link": "#contact",
         "features": [
           "30-day free trial first",
           "Cancel anytime",
@@ -200,14 +199,14 @@
           "Dedicated support"
         ],
         "cta_label": "Start free trial",
-        "cta_link": "#contact"
+        "description": "For platforms under continuous development. Full features, new capability as it ships, and dedicated support."
       },
       {
-        "style": "purple",
         "name": "Custom build",
         "quote": "Scoped\nper project",
+        "style": "purple",
         "period": "Fixed milestones",
-        "description": "Bespoke software or a website, priced after discovery so you know the number before development starts.",
+        "cta_link": "#custom",
         "features": [
           "Requirements discovery",
           "Priced before we build",
@@ -215,7 +214,7 @@
           "Maintenance optional"
         ],
         "cta_label": "Send a brief",
-        "cta_link": "#custom"
+        "description": "Bespoke software or a website, priced after discovery so you know the number before development starts."
       }
     ],
     "payment_methods": "Bank transfer · Mobile money (MTN, Telecel, AirtelTigo) · Card via Paystack · Invoice billing for institutions"
@@ -223,44 +222,44 @@
   "faq": {
     "items": [
       {
-        "q": "Why aren't your prices listed?",
-        "a": "Because a published figure would be wrong for most people reading it. What you pay depends on team size, how many sites you run and which modules you need. A single-branch shop and a three-site mine are not the same product. Send us those details and we'll give you an exact figure within one business day, with no obligation attached to it."
+        "a": "Because a published figure would be wrong for most people reading it. What you pay depends on team size, how many sites you run and which modules you need — a single-branch shop and a three-site mine are not the same product. Send us those details and we'll give you an exact figure within one business day, with no obligation attached to it.",
+        "q": "Why aren't your prices listed?"
       },
       {
-        "q": "How does the 30-day free trial work?",
-        "a": "Your organisation is set up as its own tenant with every feature open for 30 days. No card required. At the end you can take the one-time licence, move to a monthly plan, or stop, and if you stop, you can export your data on the way out."
+        "a": "Your organisation is set up as its own tenant with every feature open for 30 days. No card required. At the end you can take the one-time licence, move to a monthly plan, or stop — and if you stop, you can export your data on the way out.",
+        "q": "How does the 30-day free trial work?"
       },
       {
-        "q": "Is our data separated from other organisations?",
-        "a": "Yes, and it's enforced in the database rather than the interface. Every platform uses PostgreSQL row-level security, so a query for records outside your organisation returns nothing, regardless of what the front end asks for. Access within your organisation is then controlled by roles and department scoping."
+        "a": "Yes, and it's enforced in the database rather than the interface. Every platform uses PostgreSQL row-level security, so a query for records outside your organisation returns nothing — regardless of what the front end asks for. Access within your organisation is then controlled by roles and department scoping.",
+        "q": "Is our data separated from other organisations?"
       },
       {
-        "q": "Can you import the spreadsheets we already have?",
-        "a": "That's the normal starting point. Every register has an Excel bulk-import template, and we'll map your existing columns onto it during onboarding. Exports use the same format, so data moves in both directions."
+        "a": "That's the normal starting point. Every register has an Excel bulk-import template, and we'll map your existing columns onto it during onboarding. Exports use the same format, so data moves in both directions.",
+        "q": "Can you import the spreadsheets we already have?"
       },
       {
-        "q": "Who owns the data?",
-        "a": "You do. It's your operational record, and you can export it to Excel or PDF at any time without asking us. We don't sell it, mine it, or share it with anyone."
+        "a": "You do. It's your operational record, and you can export it to Excel or PDF at any time without asking us. We don't sell it, mine it, or share it with anyone.",
+        "q": "Who owns the data?"
       },
       {
-        "q": "What payment methods do you accept?",
-        "a": "Bank transfer, mobile money (MTN, Telecel, AirtelTigo) and cards via Paystack. Institutional clients can be invoiced on their own terms. Tell us what your finance department needs and we'll work to it."
+        "a": "Bank transfer, mobile money (MTN, Telecel, AirtelTigo) and cards via Paystack. Institutional clients can be invoiced on their own terms — tell us what your finance department needs and we'll work to it.",
+        "q": "What payment methods do you accept?"
       },
       {
-        "q": "Does it work when the network drops?",
-        "a": "The field-facing platforms are built for it. Fleet Manager in particular keeps working through a dropout and syncs when the connection returns, because remote sites and haulage routes rarely have coverage the whole way."
+        "a": "The field-facing products are built for it. Rokvia in particular keeps working through a dropout in the pit and syncs when the connection returns, and Tailmetry readings can be logged at the wall with poor signal, because remote sites and haulage routes rarely have coverage the whole way.",
+        "q": "Does it work when the network drops?"
       },
       {
-        "q": "Will it carry our branding or yours?",
-        "a": "Yours. Every platform is white-labelled: your organisation's name and logo appear in the interface, on exports and on generated PDFs. We appear as a small maker's mark in the footer and nowhere else."
+        "a": "Yours. Every platform is white-labelled — your organisation's name and logo appear in the interface, on exports and on generated PDFs. We appear as a small maker's mark in the footer and nowhere else.",
+        "q": "Will it carry our branding or yours?"
       }
     ]
   },
   "contact": {
     "email": "info@workflowsolutionsltd.com",
-    "whatsapp": "+233 50 467 5794",
-    "location": "Kumasi, Ghana",
+    "whatsapp": "+233 50 4675794",
+    "location": "Accra, Ghana",
     "response_time": "Within one business day",
-    "footer_about": "Operations software built in Kumasi, Ghana. Five platforms on one secure core, plus custom software and websites."
+    "footer_about": "Operations software built for Africa Business. Our platforms on one secure core, plus custom software and websites."
   }
 }

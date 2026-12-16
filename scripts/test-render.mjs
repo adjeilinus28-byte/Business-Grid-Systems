@@ -34,8 +34,8 @@ test('rendering is stable when run twice', () => {
 test('edits reach the page', () => {
   const c = clone(defaults)
   c.hero.headline_line1 = 'Software that'; c.hero.headline_line2 = 'runs the site'
-  c.products.items[0].name = 'WFS ERP Cloud'
-  c.products.items[3].url = 'https://wfssalesmanager.com'
+  c.products.items[0].name = 'Weza Cloud'
+  c.products.items[3].url = 'https://bermvane.com'
   c.products.items[2].show = false
   c.products.items.push({ show: true, icon: 'shield', status: 'coming_soon', sector: 'Security', name: 'WFS Guard', short_name: '', description: 'Site access control.', modules: ['Gates'], url: '', link_note: 'Launching 2027', cta_label: 'Join the waitlist', cta_link: '#contact' })
   c.faq.items.reverse()
@@ -44,9 +44,9 @@ test('edits reach the page', () => {
   assert.deepEqual(validateContent(c), [])
   const out = renderHome(home, c, defaults)
   assert.match(out, /<h1 class="hero-title"><span class="line">Software that<\/span> <span class="line amber">runs the site<\/span><\/h1>/)
-  assert.match(out, /WFS ERP Cloud/)
-  assert.match(out, /href="https:\/\/wfssalesmanager.com"[^>]*>wfssalesmanager.com</)
-  assert.doesNotMatch(out, /wfs-fleetmanager/, 'hidden product must vanish from cards and footer')
+  assert.match(out, /Weza Cloud/)
+  assert.match(out, /href="https:\/\/bermvane.com"[^>]*>bermvane.com</)
+  assert.doesNotMatch(out, /tailmetry\.com/, 'hidden product must vanish from cards and footer')
   assert.match(out, /<span class="dot"><\/span>Coming soon<\/span><\/p>\n\s*<h3>WFS Guard<\/h3>/)
   assert.match(out, /<span class="plat-note">Launching 2027<\/span>/)
   assert.match(out, /id="faq-q-1">Will it carry our branding or yours\?/)
@@ -59,12 +59,14 @@ test('edits reach the page', () => {
   assert.match(out, /<!--cms:announcement--><div class="announce" role="region" aria-label="Announcement"><p>New: TSF Monitor 2.0 <a href="#products">See what changed<\/a><\/p><\/div><!--\/cms:announcement-->/)
   // Live platforms lead, coming-soon ones follow, a custom build comes last
   const grid = out.slice(out.indexOf('class="plat-grid"'), out.indexOf('<!--/cms:products-->'))
-  assert.ok(grid.indexOf('WFS Guard') > grid.indexOf('MediStaff'), 'coming-soon tiles follow the live ones')
+  assert.ok(grid.indexOf('WFS Guard') > grid.indexOf('<h3>Bermvane</h3>'), 'coming-soon tiles follow the live ones')
   assert.ok(grid.indexOf('Something built for you') > grid.indexOf('WFS Guard'), 'the custom build comes last')
-  // No screenshot yet: the amber field with the platform's name, and no stock photos anywhere
-  assert.match(grid, /<article class="plat rv">\s*<div class="plat-pic plat-pic-amber"><span class="plat-word" aria-hidden="true">[^<]+<\/span><\/div>[\s\S]*?<h3>WFS ERP Cloud<\/h3>/)
-  // (the site's own Business Grid Systems videos live in /assets/ too, and are allowed)
-  assert.doesNotMatch(out, /\/assets\/(?!bgs-)|class="credits"/)
+  // No screenshot: the product's logo and name on the dark panel
+  assert.match(grid, /<article class="plat rv">\s*<div class="plat-pic plat-pic-logo"><span class="plat-brand"><img class="plat-logo" src="\/assets\/product-weza\.png" alt="Weza Cloud logo"[^>]*\/><span class="plat-brand-name" aria-hidden="true">Weza Cloud<\/span><\/span><\/div>[\s\S]*?<h3>Weza Cloud<\/h3>/)
+  // No screenshot and no logo: the amber field with the platform's name, and no stock photos anywhere
+  assert.match(grid, /<article class="plat rv">\s*<div class="plat-pic plat-pic-amber"><span class="plat-word" aria-hidden="true">WFS Guard<\/span><\/div>/)
+  // (the site's own Business Grid Systems videos and the product logos live in /assets/ too, and are allowed)
+  assert.doesNotMatch(out, /\/assets\/(?!bgs-|product-)|class="credits"/)
 })
 
 test('contact details change everywhere, including structured data and the other pages', () => {
@@ -95,7 +97,7 @@ test('unsafe links are rejected', () => {
   c.products.items[0].url = 'javascript:alert(1)'
   const errors = validateContent(c)
   assert.ok(errors.some(e => e.includes('Main button link')))
-  assert.ok(errors.some(e => e.includes('WFS ERP') && e.includes('https://')))
+  assert.ok(errors.some(e => e.includes('Weza') && e.includes('https://')))
   assert.throws(() => renderHome(home, c, defaults), /Not a valid link/)
 })
 
@@ -113,16 +115,16 @@ test('uploaded screenshots replace the amber field, and only site-media images a
   c.products.items[0].image = shot
   assert.deepEqual(validateContent(c), [])
   const out = renderHome(home, c, defaults)
-  assert.match(out, new RegExp(`<img class="plat-shot" src="${shot.replace(/[.?]/g, '\$&')}" alt="Screenshot of WFS ERP"`))
+  assert.match(out, new RegExp(`<img class="plat-shot" src="${shot.replace(/[.?]/g, '\$&')}" alt="Screenshot of Weza"`))
   assert.match(out, /<div class="plat-pic"><img class="plat-shot"/)
   // a custom platform without a website or screenshot is still a normal card
   const c2 = clone(defaults); Object.assign(c2.products.items[0], { status: 'custom', url: '' })
   const grid2 = renderHome(home, c2, defaults).split('<!--cms:products-->')[1].split('<!--/cms:products-->')[0]
   assert.equal((grid2.match(/class="plat-custom/g) || []).length, 1)
-  assert.match(grid2, /<h3>WFS ERP<\/h3>/)
-  assert.ok(grid2.indexOf('<h3>WFS ERP</h3>') < grid2.indexOf('class="plat-custom'), 'the custom platform is a normal card before the invitation')
+  assert.match(grid2, /<h3>Weza<\/h3>/)
+  assert.ok(grid2.indexOf('<h3>Weza</h3>') < grid2.indexOf('class="plat-custom'), 'the custom platform is a normal card before the invitation')
   // a custom item with a screenshot is a normal card, not the amber invitation
-  c.products.items[5].image = shot.replace('wfs-erp-1', 'custom-2')
+  c.products.items[4].image = shot.replace('wfs-erp-1', 'custom-2')
   const grid = renderHome(home, c, defaults).split('<!--cms:products-->')[1].split('<!--/cms:products-->')[0]
   assert.equal((grid.match(/class="plat-custom/g) || []).length, 0)
   for (const bad of ['https://example.com/a.png', 'javascript:alert(1)', shot.replace('.png', '.svg')]) {
@@ -131,14 +133,27 @@ test('uploaded screenshots replace the amber field, and only site-media images a
   }
 })
 
+test('product logos: only the logos that ship with the site are accepted', () => {
+  const c = clone(defaults)
+  assert.ok(defaults.products.items.slice(0, 4).every(i => i.logo.startsWith('/assets/product-')))
+  for (const bad of ['https://example.com/logo.png', '/assets/../x.png', 'javascript:alert(1)']) {
+    c.products.items[0].logo = bad
+    assert.ok(validateContent(c).some(e => e.includes('logo must be one of the product logos')), bad)
+  }
+  // a screenshot wins over the logo
+  c.products.items[0].logo = '/assets/product-weza.png'
+  c.products.items[0].image = 'https://ippsarwgvvlarlyqobvj.supabase.co/storage/v1/object/public/site-media/products/weza-1.png'
+  assert.doesNotMatch(renderHome(home, c, defaults), /product-weza\.png" alt/)
+})
+
 test('the badge, tick points and sectors strip are editable, and older content gets the defaults', () => {
   const c = clone(defaults)
   Object.assign(c.hero, { badge: 'Made in Accra', promises: ['No card needed'], sectors_label: 'Who we build for', sectors: ['Mines', 'Banks'] })
   let out = renderHome(home, c, defaults)
-  assert.match(out, /<p class="chip"><span class="dot"><\/span>Made in Accra · 5 platforms live in production<\/p>/)
+  assert.match(out, /<p class="chip"><span class="dot"><\/span>Made in Accra · 3 sectors served · 4 products live · 30 day free trial<\/p>/)
   assert.match(out, /<ul class="trust">\n\s*<li><svg[^>]*>.*?<\/svg>No card needed<\/li>\n\s*<\/ul>/)
   assert.match(out, /<!--cms:sectors-->\n\s*<p class="caps">Who we build for<\/p>\n\s*<ul><li>Mines<\/li><li>Banks<\/li><\/ul>/)
-  assert.doesNotMatch(out.split('<main')[1], /Built in Kumasi|keep Ghana moving|30-day free trial, no card/)
+  assert.doesNotMatch(out.split('<main')[1], /Built for SMEs|keep Business moving|30-day free trial, no card/)
   // empty: no chip, no tick list
   Object.assign(c.hero, { badge: '', stats: [], promises: [] })
   out = renderHome(home, c, defaults)

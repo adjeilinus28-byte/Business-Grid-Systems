@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useParams, useNavigate } from 'react-router-dom'
 import { CloudUpload, Eye, Undo2 } from 'lucide-react'
-import { PLAN_STYLES, PRODUCT_STATUSES, youTubeId } from '../../../shared/render.js'
+import { PLAN_STYLES, PRODUCT_LOGOS, PRODUCT_STATUSES, youTubeId } from '../../../shared/render.js'
 import { sectionProblems, useDraft } from '../lib/content'
 import { PageTitle } from '../components/Layout'
 import { Area, Lines, ListEditor, Notice, Problems, Select, Skeleton, Text, Toggle } from '../components/fields'
@@ -215,7 +215,7 @@ function TopEditor({ draft }) {
 
 const newProduct = () => ({
   show: true, icon: 'box', status: 'coming_soon', sector: '', name: '', short_name: '', description: '',
-  modules: [], url: '', link_note: '', image: '', cta_label: 'Book a demo', cta_link: '#contact',
+  modules: [], url: '', link_note: '', image: '', logo: '', cta_label: 'Book a demo', cta_link: '#contact',
 })
 
 function ProductsEditor({ draft }) {
@@ -228,7 +228,7 @@ function ProductsEditor({ draft }) {
           <Text label="Small note beside it (optional)" value={p.note} max={60} onChange={note => setP({ note })} />
         </div>
       </Card>
-      <Card title="Product cards" sub="Live products lead, then the ones coming soon, then custom ones. Upload a screenshot of each platform to show it on its card. Products with a website also appear in the footer." section="products" draft={draft}>
+      <Card title="Product cards" sub="Live products lead, then the ones coming soon, then custom ones. Each card shows its screenshot if one is uploaded, otherwise its logo. Products with a website also appear in the footer." section="products" draft={draft}>
         <ListEditor items={p.items} onChange={items => setP({ items })} addLabel="Add a product" make={newProduct} min={1}
           itemLabel={(it, i) => `${i + 1}. ${it.name || 'New product'}${it.show === false ? ' (hidden)' : ''}`}
           render={(it, set) => (
@@ -241,6 +241,8 @@ function ProductsEditor({ draft }) {
                 <Text label="Sector" value={it.sector} max={40} onChange={sector => set({ sector })} placeholder="e.g. Mining & industrial…" />
                 <Select label="Badge" value={it.status} onChange={status => set({ status })} options={PRODUCT_STATUSES} />
               </div>
+              <Select label="Logo" value={it.logo || ''} onChange={logo => set({ logo })} options={PRODUCT_LOGOS}
+                help="Shown on the card when there is no screenshot." />
               <ScreenshotUpload value={it.image} name={it.name} onChange={image => set({ image })} />
               <Area label="Description" value={it.description} max={400} onChange={description => set({ description })} />
               <Lines label="Features (small tags)" value={it.modules} onChange={modules => set({ modules })} placeholder={'HR & payroll\nInventory'} />

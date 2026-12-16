@@ -46,6 +46,15 @@ const phoneLd = v => String(v || '').trim().replace(/\s+/g, '-')
 
 // A screenshot uploaded from the admin: a public file in the project's
 // site-media storage bucket. Nothing else may be used as a card picture.
+// A product's logo: one of the images that ship with the site, in /assets/
+export const PRODUCT_LOGOS = {
+  '': 'No logo',
+  '/assets/product-weza.png': 'Weza',
+  '/assets/product-rokvia.png': 'Rokvia',
+  '/assets/product-tailmetry.png': 'Tailmetry',
+  '/assets/product-bermvane.png': 'Bermvane',
+}
+export const isProductLogo = v => !!v && Object.prototype.hasOwnProperty.call(PRODUCT_LOGOS, v)
 export const isMediaUrl = v => /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/site-media\/[A-Za-z0-9._\/-]+\.(png|jpe?g|webp)$/i.test(String(v || ''))
 
 // "https://wfs-erp.netlify.app/" → "wfs-erp.netlify.app"
@@ -112,6 +121,7 @@ export function validateContent(c) {
     need(it.description, `${n} description`, 400)
     if (!ICONS[it.icon]) errors.push(`${n} has no icon`)
     if (it.image && !isMediaUrl(it.image)) errors.push(`${n} screenshot must be uploaded with the admin's upload button`)
+    if (it.logo && !isProductLogo(it.logo)) errors.push(`${n} logo must be one of the product logos`)
     if (!PRODUCT_STATUSES[it.status]) errors.push(`${n} has no status`)
     if (it.url) { if (!/^https?:\/\//i.test(it.url) || !isLink(it.url)) errors.push(`${n} website must start with https://`) }
     else maxLen(it.link_note, `${n} note`, 40)
@@ -189,17 +199,21 @@ function sectors(h, ind) {
 const STATUS_CHIP = { live: 'Live', coming_soon: 'Coming soon', custom: 'Custom' }
 const urlLink = u => `<a href="${link(u)}" target="_blank" rel="noopener noreferrer" class="plat-url">${esc(displayUrl(u))}</a>`
 
-// The card shows the screenshot uploaded in the admin; until there is one, the
-// brand's amber field with the platform's name
+// The card shows the screenshot uploaded in the admin; without one, the
+// product's logo and name on the dark panel; without either, the brand's amber
+// field with the platform's name
 function platformCard(it, ind) {
   const shot = isMediaUrl(it.image)
+  const logo = !shot && isProductLogo(it.logo)
   const pic = shot
     ? `<img class="plat-shot" src="${esc(it.image)}" alt="${esc(`Screenshot of ${it.name}`)}" loading="lazy"/>`
-    : `<span class="plat-word" aria-hidden="true">${esc(it.short_name || it.name)}</span>`
+    : logo
+      ? `<span class="plat-brand"><img class="plat-logo" src="${esc(it.logo)}" alt="${esc(`${it.name} logo`)}" width="96" height="96" loading="lazy"/><span class="plat-brand-name" aria-hidden="true">${esc(it.short_name || it.name)}</span></span>`
+      : `<span class="plat-word" aria-hidden="true">${esc(it.short_name || it.name)}</span>`
   const note = it.url ? urlLink(it.url) : it.link_note ? `<span class="plat-note">${esc(it.link_note)}</span>` : ''
   const out = [
     `${ind}<article class="plat rv">`,
-    `${ind}  <div class="plat-pic${shot ? '' : ' plat-pic-amber'}">${pic}</div>`,
+    `${ind}  <div class="plat-pic${shot ? '' : logo ? ' plat-pic-logo' : ' plat-pic-amber'}">${pic}</div>`,
     `${ind}  <div class="plat-body">`,
     `${ind}    <p class="plat-top"><span class="caps">${esc(it.sector)}</span><span class="chip chip-sm"><span class="dot${it.status === 'live' ? ' live' : ''}"></span>${STATUS_CHIP[it.status] || 'Live'}</span></p>`,
     `${ind}    <h3>${esc(it.name)}</h3>`,
@@ -234,7 +248,7 @@ function spaced(open, blocks, close) {
 // star icon, no screenshot) is the amber invitation card, last.
 function products(p, ind) {
   const shown = (p.items || []).filter(it => it.show !== false)
-  const isInvite = it => it.status === 'custom' && it.icon === 'star' && !isMediaUrl(it.image)
+  const isInvite = it => it.status === 'custom' && it.icon === 'star' && !isMediaUrl(it.image) && !isProductLogo(it.logo)
   const ordered = [...shown.filter(it => it.status === 'live'), ...shown.filter(it => it.status === 'coming_soon'), ...shown.filter(it => it.status === 'custom' && !isInvite(it))]
   const cards = ordered.map(it => platformCard(it, `${ind}  `))
   const custom = shown.filter(isInvite).map(it => customCard(it, `${ind}  `))
