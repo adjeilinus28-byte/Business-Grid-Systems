@@ -178,8 +178,8 @@
           "Monthly or yearly billing",
           "Mobile money or card"
         ],
-        "cta_label": "Request a quote",
-        "cta_link": "#contact"
+        "cta_label": "Start free trial",
+        "cta_link": "https://getweza.com/register"
       },
       {
         "name": "Rokvia",
